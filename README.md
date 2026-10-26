@@ -3,6 +3,15 @@
 Current Version: cctools: 949.0.1, ld64: 512.4.  
 Originally ported by [cjacker](http://ios-toolchain-based-on-clang-for-linux.googlecode.com).
 
+## Chained-fixup relative tables ##
+
+The ld64 writer preserves 32-bit subtractor expressions as resolved relative
+offsets when `-fixup_chains` is enabled. They are not pointers and must not be
+encoded as chained rebases or binds. This follows the `isRelative` handling in
+[newer cctools-port](https://github.com/tpoechtrager/cctools-port/blob/e79d784d667816e4b15a0abd78828f9abb0a0b99/cctools/ld64/src/ld/OutputFile.cpp),
+with expression classification reset at each fixup-cluster boundary so a later
+absolute pointer in the same atom still receives chained encoding.
+
 ## SUPPORTED HOSTS ##
 
 **SUPPORTED OPERATING SYSTEMS:**
